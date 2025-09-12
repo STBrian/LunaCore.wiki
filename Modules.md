@@ -2,6 +2,6 @@ When creating a script for LunaCore, you can use different modules that group to
 
 You will mainly find 2 modules:
 - [Core](Core-Module)
-- Game
+- [Game](Game-Module)
 
 Each one contains other submodules to better group each type of function.
