@@ -8,13 +8,13 @@ Within this module you will find the following submodules:
 - System
 - Graphics
 
-## Filesystem
+# Filesystem
 The Filesystem submodule contains functions related to folders and files from the sdcard or the game extdata. You can access sdcard by using `sdmc:/` prefix at the start of a path, in the other hand, to access game extdata, use the prefix `extdata:/`
 
 **Note: If the game has not yet created the extdata, it will not work until the next game launch.**
 
 ### Core.Filesystem.open
-Opens a file. Returns nil if the file wasn't opened with an error message. It will return a FilesystemFile object that contains methods that you can use to read or write to the file. Check [FilesystemFile](Core-Module#filesystemfileread) methods.
+Opens a file. Returns nil if the file wasn't opened with an error message. It will return a FilesystemFile object that contains methods that you can use to read or write to the file. Check [FilesystemFile](Core-Module#filesystemfile-methods) methods.
 ```lua
 local optionsFile = Core.Filesystem.open("extdata:/options.txt", "r")
 if optionsFile then -- Checks that optionsFile is not nil, in other words, that the file opened successfully
@@ -65,5 +65,5 @@ else
     --- < failure >
 end
 ```
-
+## FilesystemFile Methods
 ### FilesystemFile:read
