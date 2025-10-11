@@ -1,3 +1,4 @@
 - [Home](Home)
-  - [Core Module](Core-Module)
-  - [Game Module](Game-Module)
+- [Modules](Modules)
+  - [Core](Core-Module)
+  - [Game](Game-Module)
