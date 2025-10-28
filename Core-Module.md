@@ -2,7 +2,7 @@ The Core module contains functions that interact directly with the console or wi
 
 Within this module you will find the following submodules:
 - [Filesystem](Filesystem-Module)
-- Debug
+- [Debug](Debug-Module)
 - Keyboard
 - Memory
 - System
