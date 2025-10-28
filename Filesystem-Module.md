@@ -2,6 +2,11 @@ The Filesystem submodule contains functions related to folders and files from th
 
 **Note: If the game has not yet created the extdata, it will not work until the next game launch.**
 
+## Types
+| | |
+| --- | --- |
+| [FilesystemFile](FilesystemFile) | Handles file read/write operations |
+
 ## Functions
 | | |
 | --- | --- |
@@ -12,7 +17,7 @@ The Filesystem submodule contains functions related to folders and files from th
 | [Core.Filesystem.createDirectory](Filesystem-Module#corefilesystemcreatedirectory) | Creates the directory if not exists |
 
 ## Core.Filesystem.open
-Opens a file. Returns nil if the file wasn't opened with an error message. It will return a FilesystemFile object that contains methods that you can use to read or write to the file. Check [FilesystemFile](Core-Module#filesystemfile-methods) methods.
+Opens a file. Returns nil if the file wasn't opened with an error message. It will return a FilesystemFile object that contains methods that you can use to read or write to the file. Check [FilesystemFile](FilesystemFile) methods.
 ```lua
 Core.Filesystem.open(fp: string, mode: string) -> FilesystemFile
 ```
@@ -74,108 +79,4 @@ iterateRDir("extdata:/")
 Creates the provided directory and returns if success. It will fail if the directory already exists
 ```lua
 Core.Filesystem.createDirectory(path: string) -> boolean
-```
-
-
-
-
-## FilesystemFile Methods
-### FilesystemFile:read
-It reads the specified amount of bytes, or you can use "*all" to read all file and returns the data in a string, or nil if an error occurs
-```lua
-local optionsFile = Core.Filesystem.open("extdata:/options.txt", "r")
-if optionsFile then -- Checks that optionsFile is not nil, in other words, that the file opened successfully
-    local optionsData = optionsFile:read("*all")
-    --- < your code here >
-else
-    Core.Debug.message("Failed to open extdata:/options.txt")
-end
-```
-
-### FilesystemFile:write
-It writes the data provided, by default it will write all, but if specified it will write the provided amount of bytes
-```lua
-local myFile = Core.Filesystem.open("sdmc:/yourfile.txt", "w")
-if myFile then -- Checks that the file is not nil
-    myFile:write("data to write")
-    --- < your code here >
-else
-    Core.Debug.message("Failed to open file")
-end
-```
-
-### FilesystemFile:tell
-It returns the current position in the file
-```lua
-local myFile = Core.Filesystem.open("sdmc:/yourfile.txt", "w")
-if myFile then -- Checks that the file is not nil
-    myFile:write("data to write")
-    local pos = myFile:tell()
-    --- < your code here >
-else
-    Core.Debug.message("Failed to open file")
-end
-```
-
-### FilesystemFile:flush
-Flushes all file data in the write buffer. Not needed but sometimes may be useful
-```lua
-local myFile = Core.Filesystem.open("sdmc:/yourfile.txt", "w")
-if myFile then -- Checks that the file is not nil
-    myFile:write("data to write")
-    myFile:flush()
-    --- < your code here >
-else
-    Core.Debug.message("Failed to open file")
-end
-```
-
-### FilesystemFile:seek
-Sets the position in file and returns the new position or nil if error. By default it takes "set" as the origin if not provided origin, but you can use "cur" or "end" as well
-```lua
-local myFile = Core.Filesystem.open("sdmc:/yourfile.txt", "w+")
-if myFile then -- Checks that the file is not nil
-    myFile:seek(0, "end")
-    myFile:write("data to write")
-    --- < your code here >
-else
-    Core.Debug.message("Failed to open file")
-end
-```
-
-### FilesystemFile:isOpen
-Checks if the file is open, useful if you are not sure if the file was previously closed
-```lua
-local myFile = Core.Filesystem.open("sdmc:/yourfile.txt", "r")
-if myFile and myFile:isOpen() then -- Checks that the file is not nil
-    --- File is open
-    --- < your code here >
-else
-    Core.Debug.message("Failed to open file")
-end
-```
-
-### FilesystemFile:isEOF
-Checks if the current position is at the end of the file
-```lua
-local myFile = Core.Filesystem.open("sdmc:/yourfile.txt", "r")
-if myFile then -- Checks that the file is not nil
-    --- < your code here >
-    if myFile:isEOF() then
-        --- < do something >
-else
-    Core.Debug.message("Failed to open file")
-end
-```
-
-### FilesystemFile:close
-Closes the file if it is open, otherwise does nothing. Is not strictly neccessary to use this method as the file will close when the lua gc collects this object if is still open, but it is still a good practice to explicity close the file
-```lua
-local myFile = Core.Filesystem.open("sdmc:/yourfile.txt", "r")
-if myFile then -- Checks that the file is not nil
-    --- < your code here >
-    myFile:close()
-else
-    Core.Debug.message("Failed to open file")
-end
 ```
