@@ -6,9 +6,17 @@ The Filesystem submodule contains functions related to folders and files from th
 | | |
 | --- | --- |
 | [Core.Filesystem.open](Filesystem-Module#corefilesystemopen) | Opens a file |
+| [Core.Filesystem.fileExists](Filesystem-Module#corefilesystemfileexists) | Checks if the file exists |
+| [Core.Filesystem.directoryExists](Filesystem-Module#corefilesystemdirectoryexists) | Checks if the directory exists |
+| [Core.Filesystem.getDirectoryElements](Filesystem-Module#corefilesystemgetdirectoryelements) | Returns a table with directory elements |
+| [Core.Filesystem.createDirectory](Filesystem-Module#corefilesystemcreatedirectory) | Creates the directory if not exists |
 
-### Core.Filesystem.open
+## Core.Filesystem.open
 Opens a file. Returns nil if the file wasn't opened with an error message. It will return a FilesystemFile object that contains methods that you can use to read or write to the file. Check [FilesystemFile](Core-Module#filesystemfile-methods) methods.
+```lua
+Core.Filesystem.open(fp: string, mode: string) -> FilesystemFile
+```
+### Example
 ```lua
 local optionsFile = Core.Filesystem.open("extdata:/options.txt", "r")
 if optionsFile then -- Checks that optionsFile is not nil, in other words, that the file opened successfully
@@ -18,24 +26,36 @@ else
 end
 ```
 
-### Core.Filesystem.fileExists
+## Core.Filesystem.fileExists
 Checks if the path exists and is a file
+```lua
+Core.Filesystem.fileExists(fp: string) -> boolean
+```
+### Example
 ```lua
 if Core.Filesystem.fileExists("sdmc:/yourfile.txt") then
     --- < your code here >
 end
 ```
 
-### Core.Filesystem.directoryExists
+## Core.Filesystem.directoryExists
 Checks if the path exists and is a directory
+```lua
+Core.Filesystem.directoryExists(path: string) -> boolean
+```
+### Example
 ```lua
 if Core.Filesystem.directoryExists("sdmc:/path/to/folder") then
     --- < your code here >
 end
 ```
 
-### Core.Filesystem.getDirectoryElements
+## Core.Filesystem.getDirectoryElements
 If the directory exists, it will return a table that contains all elements inside that directory
+```lua
+Core.Filesystem.getDirectoryElements(path: string) -> table<string>
+```
+### Example
 ```lua
 local function iterateRDir(path)
     local elements = Core.Filesystem.getDirectoryElements(path)
@@ -50,15 +70,15 @@ end
 iterateRDir("extdata:/")
 ```
 
-### Core.Filesystem.createDirectory
+## Core.Filesystem.createDirectory
 Creates the provided directory and returns if success. It will fail if the directory already exists
 ```lua
-if Core.Filesystem.createDirectory("sdmc:/path/to/folder") then
-    --- < success >
-else 
-    --- < failure >
-end
+Core.Filesystem.createDirectory(path: string) -> boolean
 ```
+
+
+
+
 ## FilesystemFile Methods
 ### FilesystemFile:read
 It reads the specified amount of bytes, or you can use "*all" to read all file and returns the data in a string, or nil if an error occurs
