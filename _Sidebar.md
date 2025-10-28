@@ -2,5 +2,6 @@
 - [Modules](Modules)
   - [Core](Core-Module)
     - [Filesystem](Filesystem-Module)
+      - [FilesystemFile](FilesystemFile)
     - [Debug](Debug-Module)
   - [Game](Game-Module)
