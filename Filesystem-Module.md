@@ -2,6 +2,11 @@ The Filesystem submodule contains functions related to folders and files from th
 
 **Note: If the game has not yet created the extdata, it will not work until the next game launch.**
 
+## Functions
+| | |
+| --- | --- |
+| [Core.Filesystem.open](Filesystem-Module#corefilesystemopen) | Opens a file |
+
 ### Core.Filesystem.open
 Opens a file. Returns nil if the file wasn't opened with an error message. It will return a FilesystemFile object that contains methods that you can use to read or write to the file. Check [FilesystemFile](Core-Module#filesystemfile-methods) methods.
 ```lua
