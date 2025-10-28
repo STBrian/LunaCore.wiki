@@ -1,5 +1,6 @@
 On this module you can find some useful functions to help you with debugging your code and find the root of bugs in the code
 
+## Functions
 | | |
 | --- | --- |
 | [Core.Debug.message](Debug-Module#coredebugmessage) | Shows a notification on screen |
