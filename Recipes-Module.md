@@ -37,7 +37,7 @@ Game.Recipes.registerShapedRecipe(recipesTable, resultItem, categoryId, position
 - `string line3`: The bottom line of the crafting recipe 
 - table<{string, [GameItemInstance](GameItemInstance)}> `components`: Defines the key characters used in lines with an item
 
-# Example
+### Example
 ```lua
 Game.Recipes.OnRegisterRecipes:Connect(function (recipesTable)
     local wool = Game.Items.findItemByName("wool")
