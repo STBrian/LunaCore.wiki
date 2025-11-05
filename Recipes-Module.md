@@ -28,4 +28,27 @@ This functions allows to add to the game a shaped crafting recipe, the size of t
 ```lua
 Game.Recipes.registerShapedRecipe(recipesTable, resultItem, categoryId, position, line1, line2, line3, components)
 ```
-[RecipesTable](RecipesTable) `recipesTable`: Provided by [Game.Recipes.OnRegisterRecipes](Recipes-Module#gamerecipesonregisterrecipes) event
+- [RecipesTable](RecipesTable) `recipesTable`: Provided by [Game.Recipes.OnRegisterRecipes](Recipes-Module#gamerecipesonregisterrecipes) event
+- [GameItemInstance](GameItemInstance) `resultItem`: Is the result item of the recipe
+- `integer categoryId`: The category in which the recipe will be added (1-6)
+- `integer position`: The position in which the recipe will appear in the category (can be negative or positive)
+- `string line1`: The upper line of the crafting recipe
+- `string line2`: The middle line of the crafting recipe
+- `string line3`: The bottom line of the crafting recipe 
+- table<{string, [GameItemInstance](GameItemInstance)}> `components`: Defines the key characters used in lines with an item
+
+# Example
+```lua
+Game.Recipes.OnRegisterRecipes:Connect(function (recipesTable)
+    local wool = Game.Items.findItemByName("wool")
+    local dye = Game.Items.findItemByName("dye")
+    if wool and dye then -- Check no nil
+        local wool_white = Game.Items.getItemInstance(wool, 1, 0)
+        local wool_orange = Game.Items.getItemInstance(wool, 1, 1)
+        
+        local bone_meal = Game.Items.getItemInstance(dye, 1, 15)
+        
+        Game.Recipes.registerShapedRecipe(recipesTable, wool_white, 6, 2048, "X#", "", "", {{"X", bone_meal}, {"#", wool_orange}})
+    end
+end)
+```
