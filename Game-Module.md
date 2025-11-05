@@ -9,5 +9,6 @@ In this module you will find the following submodules:
 - World
 - Gamepad
 - Items
+- [Recipes](Recipes-Module)
 
 Each one will allow you to interact with different aspects of the game. 
