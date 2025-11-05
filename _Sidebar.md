@@ -6,3 +6,4 @@
     - [Debug](Debug-Module)
   - [Game](Game-Module)
     - [Recipes](Recipes-Module)
+      - [RecipesTable](RecipesTable)
