@@ -5,3 +5,4 @@
       - [FilesystemFile](FilesystemFile)
     - [Debug](Debug-Module)
   - [Game](Game-Module)
+    - [Recipes](Recipes-Module)
