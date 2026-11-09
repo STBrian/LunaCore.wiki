@@ -1,6 +1,8 @@
-This type is only for internal access. Required by [Game.Recipes.registerShapedRecipe](Recipes-Module#gamerecipesregistershapedrecipe) function as it allows the function to access game recipes list. It must only be used inside [Game.Recipes.OnRegisterRecipes](Recipes-Module#gamerecipesonregisterrecipes) event as its usage outside this event is undefined behaviour.
+RecipesTable represents an internal handle to the game's recipes list, historically passed to the [Game.Recipes.OnRegisterRecipes](Recipes-Module#gamerecipesonregisterrecipes) event.
 
-**Note**: Its use is solely for registering recipes; this type may be replaced in the future.
+> **Note**: In current versions of LunaCore, [Game.Recipes.registerShapedRecipe](Recipes-Module#gamerecipesregistershapedrecipe) accesses the game's recipe registry automatically; passing a [RecipesTable](RecipesTable) is no longer required and can safely be omitted or passed as `nil`.
 
 ## See also
 - [Game.Recipes](Recipes-Module)
+- [Game.Recipes.registerShapedRecipe](Recipes-Module#gamerecipesregistershapedrecipe)
+- [MCItemInstance](MCItemInstance)

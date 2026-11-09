@@ -1,4 +1,4 @@
-MCItemInstance represents a concrete instance of an item (an `MCItem` paired with a stack count and data/damage value). It is used in crafting recipe components, result items, and inventory management.
+MCItemInstance represents a concrete instance of an item (an [MCItem](MCItem) paired with a stack count and data/damage value). It is used in crafting recipe components, result items, and inventory management.
 
 Created using [Game.Items.getItemInstance](Items-Module#gameitemsgetiteminstance).
 

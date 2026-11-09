@@ -28,8 +28,8 @@ The Items submodule provides functions to query existing Minecraft items, create
 | --- | --- |
 | [Game.Items.findItemByName](Items-Module#gameitemsfinditembyname) | Finds an item definition by its text identifier |
 | [Game.Items.findItemByID](Items-Module#gameitemsfinditembyid) | Finds an item definition by its numeric ID |
-| [Game.Items.getItemInstance](Items-Module#gameitemsgetiteminstance) | Creates an `MCItemInstance` with count and metadata |
-| [Game.Items.newToolTier](Items-Module#gameitemsnewtooltier) | Creates a new custom `MCToolTier` object |
+| [Game.Items.getItemInstance](Items-Module#gameitemsgetiteminstance) | Creates an [MCItemInstance](MCItemInstance) with count and metadata |
+| [Game.Items.newToolTier](Items-Module#gameitemsnewtooltier) | Creates a new custom [MCToolTier](MCToolTier) object |
 | [Game.Items.registerItem](Items-Module#gameitemsregisteritem) | Registers a new custom base item |
 | [Game.Items.registerSwordItem](Items-Module#gameitemsregistersworditem) | Registers a new custom sword |
 | [Game.Items.registerPickaxeItem](Items-Module#gameitemsregisterpickaxeitem) | Registers a new custom pickaxe |
@@ -61,7 +61,7 @@ end)
 ```
 
 ## Game.Items.findItemByName
-Finds a registered Minecraft item by name (e.g. `"diamond"`, `"iron_ingot"`). Returns the `MCItem` or `nil` if not found.
+Finds a registered Minecraft item by name (e.g. `"diamond"`, `"iron_ingot"`). Returns the [MCItem](MCItem) or `nil` if not found.
 ```lua
 Game.Items.findItemByName(name: string) -> MCItem?
 ```
@@ -74,19 +74,19 @@ end
 ```
 
 ## Game.Items.findItemByID
-Finds a registered Minecraft item by numeric ID (e.g. `264` for diamond). Returns `MCItem?`.
+Finds a registered Minecraft item by numeric ID (e.g. `264` for diamond). Returns [MCItem](MCItem)`?`.
 ```lua
 Game.Items.findItemByID(itemID: integer) -> MCItem?
 ```
 
 ## Game.Items.getItemInstance
-Creates a new `MCItemInstance` object from an `MCItem` definition with the specified count and data/durability value.
+Creates a new [MCItemInstance](MCItemInstance) object from an [MCItem](MCItem) definition with the specified count and data/durability value.
 ```lua
 Game.Items.getItemInstance(item: MCItem, count: integer, data: integer) -> MCItemInstance
 ```
 
 ## Game.Items.newToolTier
-Allocates and returns a new empty `MCToolTier` object that you can configure and pass to tool registration functions.
+Allocates and returns a new empty [MCToolTier](MCToolTier) object that you can configure and pass to tool registration functions.
 ```lua
 Game.Items.newToolTier() -> MCToolTier
 ```
@@ -107,37 +107,37 @@ Game.Items.registerItem(namespace: string, itemName: string, itemId: integer) ->
 ```
 
 ## Game.Items.registerSwordItem
-Registers a new sword weapon with the given tool tier.
+Registers a new sword weapon with the given [MCToolTier](MCToolTier).
 ```lua
 Game.Items.registerSwordItem(itemName: string, itemId: integer, tier: MCToolTier) -> MCItem?
 ```
 
 ## Game.Items.registerPickaxeItem
-Registers a new pickaxe tool with the given tool tier.
+Registers a new pickaxe tool with the given [MCToolTier](MCToolTier).
 ```lua
 Game.Items.registerPickaxeItem(itemName: string, itemId: integer, tier: MCToolTier) -> MCItem?
 ```
 
 ## Game.Items.registerAxeItem
-Registers a new axe tool with the given tool tier.
+Registers a new axe tool with the given [MCToolTier](MCToolTier).
 ```lua
 Game.Items.registerAxeItem(itemName: string, itemId: integer, tier: MCToolTier) -> MCItem?
 ```
 
 ## Game.Items.registerShovelItem
-Registers a new shovel tool with the given tool tier.
+Registers a new shovel tool with the given [MCToolTier](MCToolTier).
 ```lua
 Game.Items.registerShovelItem(itemName: string, itemId: integer, tier: MCToolTier) -> MCItem?
 ```
 
 ## Game.Items.registerHoeItem
-Registers a new hoe tool with the given tool tier.
+Registers a new hoe tool with the given [MCToolTier](MCToolTier).
 ```lua
 Game.Items.registerHoeItem(itemName: string, itemId: integer, tier: MCToolTier) -> MCItem?
 ```
 
 ## Game.Items.registerCreativeItem
-Appends a registered item to a creative menu category group at the specified position.
+Appends a registered [MCItem](MCItem) to a creative menu category group at the specified position.
 ```lua
 Game.Items.registerCreativeItem(item: MCItem, groupId: integer, position: integer)
 ```

@@ -17,7 +17,7 @@ The Filesystem submodule contains functions related to folders and files from th
 | [Core.Filesystem.createDirectory](Filesystem-Module#corefilesystemcreatedirectory) | Creates the directory if not exists |
 
 ## Core.Filesystem.open
-Opens a file. Returns nil if the file wasn't opened with an error message. It will return a FilesystemFile object that contains methods that you can use to read or write to the file. Check [FilesystemFile](FilesystemFile) methods.
+Opens a file. Returns nil if the file wasn't opened with an error message. It will return a [FilesystemFile](FilesystemFile) object that contains methods that you can use to read or write to the file. Check [FilesystemFile](FilesystemFile) methods.
 ```lua
 Core.Filesystem.open(fp: string, mode: string) -> FilesystemFile?, string?
 ```

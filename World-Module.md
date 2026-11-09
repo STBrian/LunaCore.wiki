@@ -13,7 +13,7 @@ The World submodule provides functions to query and modify blocks in the world, 
 | `Raining` | `boolean` | Whether rain weather is active |
 | `Thunderstorm` | `boolean` | Whether thunderstorm weather is active |
 | `CloudsHeight` | `number` | Vertical height offset of cloud rendering |
-| `Weather` | [WeatherType](WeatherType) | Active weather enum state (`Enums.WeatherType`) |
+| `Weather` | [WeatherType](WeatherType) | Active weather enum state ([WeatherType](WeatherType)) |
 
 ## Functions
 | | |

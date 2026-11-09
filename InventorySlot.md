@@ -22,7 +22,7 @@ InventorySlot:isEmpty() -> boolean
 ```
 
 ## InventorySlot:setItem
-Initializes the slot with the given `MCItem` definition and an optional metadata/damage value.
+Initializes the slot with the given [MCItem](MCItem) definition and an optional metadata/damage value.
 ```lua
 InventorySlot:setItem(item: MCItem, value: integer?)
 ```

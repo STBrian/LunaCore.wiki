@@ -1,5 +1,13 @@
 The LocalPlayer submodule provides full control and access to the local player entity: coordinates, velocity, camera angles, physical status, health, hunger, gamemode, dimension, and inventory.
 
+## Submodules
+| | |
+| --- | --- |
+| [Position](LocalPlayer-Module#position) | Manages player 3D coordinates and placement |
+| [Velocity](LocalPlayer-Module#velocity) | Manages player physics velocity and momentum |
+| [Camera](LocalPlayer-Module#camera) | Manages camera viewing angles and field-of-view |
+| [Inventory](LocalPlayer-Module#inventory) | Manages player inventory slots and equipment |
+
 ## Types
 | | |
 | --- | --- |
@@ -40,7 +48,7 @@ The LocalPlayer submodule provides full control and access to the local player e
 | [Game.LocalPlayer.getState](LocalPlayer-Module#gamelocalplayergetstate) | Checks if a synched entity state flag is active on the player |
 
 ## Game.LocalPlayer.getState
-Checks if the local player currently has an entity state flag active (e.g. `Enums.EntityState.Burning`, `Enums.EntityState.Gliding`, etc.).
+Checks if the local player currently has an [EntityState](EntityState) flag active (e.g. `Enums.EntityState.Burning`, `Enums.EntityState.Gliding`, etc.).
 ```lua
 Game.LocalPlayer.getState(stateId: EntityState) -> boolean
 ```
@@ -53,6 +61,7 @@ end
 
 ---
 
+<a id="position"></a>
 ## Position Submodule (`Game.LocalPlayer.Position`)
 Manages player 3D world coordinates.
 
@@ -71,6 +80,7 @@ Game.LocalPlayer.Position.set(x, y + 5, z)
 
 ---
 
+<a id="velocity"></a>
 ## Velocity Submodule (`Game.LocalPlayer.Velocity`)
 Manages player physics velocity vectors.
 
@@ -88,6 +98,7 @@ Game.LocalPlayer.Velocity.set(0.0, 1.2, 0.5)
 
 ---
 
+<a id="camera"></a>
 ## Camera Submodule (`Game.LocalPlayer.Camera`)
 Manages player viewing angles and field of view.
 
@@ -105,13 +116,14 @@ Game.LocalPlayer.Camera.FOV = 30.0
 
 ---
 
+<a id="inventory"></a>
 ## Inventory Submodule (`Game.LocalPlayer.Inventory`)
 Provides access to player hotbar, main inventory slots, and equipped armor slots.
 
-| | |
-| --- | --- |
-| `Game.LocalPlayer.Inventory.Slots` | Table indexed by `"hand"` or slot index `0` to `36`. Returns an [InventorySlot](InventorySlot) |
-| `Game.LocalPlayer.Inventory.ArmorSlots` | Table indexed by `"helmet"`, `"chestplate"`, `"leggings"`, `"boots"`, or index `1` to `4`. Returns an [InventorySlot](InventorySlot) |
+| | | |
+| --- | --- | --- |
+| `Slots` | table<integer\|string, [InventorySlot](InventorySlot)> | Main inventory slots, indexed by `"hand"` or slot index `0` to `36` |
+| `ArmorSlots` | table<integer\|string, [InventorySlot](InventorySlot)> | Equipped armor slots, indexed by `"helmet"`, `"chestplate"`, `"leggings"`, `"boots"`, or index `1` to `4` |
 
 ### Example
 ```lua
