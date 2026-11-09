@@ -29,13 +29,13 @@ This functions allows to add to the game a shaped crafting recipe, the size of t
 Game.Recipes.registerShapedRecipe(recipesTable, resultItem, categoryId, position, line1, line2, line3, components)
 ```
 - [RecipesTable](RecipesTable) `recipesTable`: Provided by [Game.Recipes.OnRegisterRecipes](Recipes-Module#gamerecipesonregisterrecipes) event
-- [GameItemInstance](GameItemInstance) `resultItem`: Is the result item of the recipe
+- [MCItemInstance](MCItemInstance) `resultItem`: Is the result item of the recipe
 - `integer categoryId`: The category in which the recipe will be added (1-6)
 - `integer position`: The position in which the recipe will appear in the category (can be negative or positive)
 - `string line1`: The upper line of the crafting recipe
 - `string line2`: The middle line of the crafting recipe
 - `string line3`: The bottom line of the crafting recipe 
-- table<{string, [GameItemInstance](GameItemInstance)}> `components`: Defines the key characters used in lines with an item
+- table<{string, [MCItemInstance](MCItemInstance)}> `components`: Defines the key characters used in lines with an item
 
 ### Example
 ```lua
